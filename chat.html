@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Room</title>
+  <script defer src="app.js" type="module"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="chat-container">
+    <!-- Header Section -->
+    <header class="chat-header">
+      <div class="header-content">
+        <h2 class="chat-title">💬 Chat Room</h2>
+        <div class="user-info">
+          <p id="user" class="current-user"></p>
+          <button class="logout-btn" onclick="logout()">
+            <span class="logout-icon">🚪</span>
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Room Selection -->
+    <div class="room-section">
+      <label for="roomSelect" class="room-label">
+        <span class="room-icon">🏠</span>
+        Choose a Room:
+      </label>
+      <select id="roomSelect" class="room-select" onchange="switchRoom()">
+        <option value="general">💬 General</option>
+        <option value="tech">💻 Tech Talk</option>
+        <option value="random">🎲 Random</option>
+      </select>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="messages-container">
+      <div id="messages" class="messages"></div>
+    </div>
+
+    <!-- Message Input -->
+    <div class="input-section">
+      <div class="input-container">
+        <input type="text" id="messageInput" class="message-input" placeholder="Type your message here..." maxlength="500">
+        <button class="send-btn" onclick="sendMessage()">
+          <span class="send-icon">📤</span>
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
